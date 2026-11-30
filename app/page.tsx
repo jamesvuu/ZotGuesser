@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -11,6 +12,7 @@ import {
   Layers,
   LockKeyhole,
   MapPin,
+  Play,
   ScanEye,
   Target,
 } from "lucide-react";
@@ -21,8 +23,8 @@ const modes = [
   {
     id: "classic",
     title: "Classic",
-    status: "In development",
-    description: "Five rounds. One campus.",
+    status: "Warm-up available",
+    description: "Solo campus guessing. Take the one-round warm-up for a spin.",
   },
   {
     id: "daily",
@@ -112,13 +114,13 @@ export default function Home() {
                 Spot the landmark, drop a pin, and see how well you really know UC Irvine.
               </p>
               <div className="hero-actions">
-                <a href="#modes" className="action action-primary">
-                  <Gamepad2 size={17} />
-                  Explore modes
+                <Link href="/practice" className="action action-primary">
+                  <Play size={17} fill="currentColor" />
+                  Play warm-up
                   <ArrowRight size={19} />
-                </a>
-                <a className="quiet-link" href="#guide">
-                  How to play
+                </Link>
+                <a className="quiet-link" href="#modes">
+                  Explore modes
                   <ChevronRight size={16} />
                 </a>
               </div>
@@ -143,19 +145,41 @@ export default function Home() {
               <span className="heading-line" />
             </div>
             <div className="modes-grid">
-              {modes.map(({ id, title, status, description }) => (
-                <div key={id} className={`mode mode-${id}`}>
-                  <span className="mode-art" aria-hidden="true" />
-                  <span className="mode-content">
-                    <span className="mode-status">
-                      <LockKeyhole size={10} />
-                      {status}
+              {modes.map(({ id, title, status, description }) => {
+                const available = id === "classic";
+                const content = (
+                  <>
+                    <span className="mode-art" aria-hidden="true" />
+                    <span className="mode-content">
+                      <span className="mode-status">
+                        {available ? <span className="status-dot" /> : <LockKeyhole size={10} />}
+                        {status}
+                      </span>
+                      <span className="mode-title">{title}</span>
+                      <span className="mode-description">{description}</span>
                     </span>
-                    <span className="mode-title">{title}</span>
-                    <span className="mode-description">{description}</span>
-                  </span>
-                </div>
-              ))}
+                    {available && (
+                      <span className="mode-go">
+                        <ArrowRight size={18} />
+                      </span>
+                    )}
+                  </>
+                );
+                return available ? (
+                  <Link
+                    key={id}
+                    href="/practice"
+                    className={`mode mode-${id}`}
+                    aria-label="Classic: play the one-round warm-up"
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div key={id} className={`mode mode-${id}`}>
+                    {content}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

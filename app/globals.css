@@ -460,6 +460,13 @@ button:focus-visible,
   letter-spacing: 0.095em;
   text-transform: uppercase;
 }
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 7px #ffe16460;
+}
 .mode-title {
   margin-top: 13px;
   color: #fffaf1;
@@ -474,6 +481,25 @@ button:focus-visible,
   font-size: 12px;
   line-height: 1.55;
 }
+.mode-go {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  height: 28px;
+  width: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+}
+.mode-classic:hover {
+  border-color: var(--gold);
+}
+.mode-classic:hover .mode-art {
+  transform: scale(1.035);
+}
+
 .guide-section {
   padding: 12px 0 50px;
   scroll-margin-top: 18px;
