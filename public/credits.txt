@@ -1,0 +1,23 @@
+ZotGuesser image and map credits
+
+The UCI Water Tower banner is a 1600 × 900 AI-assisted landscape extension
+of the photograph supplied for this project. The mode illustrations were
+generated for ZotGuesser.
+
+Practice photograph, view 1
+“UC Irvine, Langson Library.JPG” by Mikejuinwind123, via Wikimedia Commons.
+The source is marked as retouched. This copy was resized and converted to
+WebP and is available under Creative Commons Attribution-ShareAlike 3.0.
+https://commons.wikimedia.org/wiki/File:UC_Irvine,_Langson_Library.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Practice photograph, view 2
+“UCILibrary.jpg” by TFNorman, via Wikimedia Commons. The photographer
+released the image into the public domain. This copy was converted to WebP.
+https://commons.wikimedia.org/wiki/File:UCILibrary.jpg
+
+Campus map
+Map data © OpenStreetMap contributors, available under the Open Database
+License. The warm-up uses a local rendering of the campus data.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/

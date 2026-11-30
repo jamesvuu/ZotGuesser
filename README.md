@@ -1,10 +1,16 @@
-# ZotGuess
+# ZotGuesser
 
 **How well do you really know UC Irvine?**
 
 ZotGuess is a GeoGuessr-inspired web game that challenges players to identify real locations across the UC Irvine campus. Explore campus imagery, place a pin on an interactive map, and earn points based on how close your guess is to the actual location.
 
-> Status: In development — features and architecture below are planned.
+The lobby and a one-round Classic warm-up are playable. The warm-up offers two views of one landmark, a campus map, and a distance-based score. Five-round games and competitive modes are on the roadmap.
+
+## Run locally
+
+With Node.js 22.13+ or 24, run `npm ci`, then `npm run dev`. Open `http://localhost:3000`. Run `npm test` for the map and scoring checks. To run the production version, use `npm run build` followed by `npm start`. The warm-up includes its photos, fonts and map and needs no API keys.
+
+The supplied water-tower photo was extended to widescreen for the lobby. Photography licenses and map attribution are in the [asset credits](public/credits.txt).
 
 ## ✨ Why I'm Building This
 
@@ -47,8 +53,8 @@ As a UCI student, I wanted to create a fun way for Anteaters to explore campus, 
 ## 🗺️ Roadmap
 
 - [ ] Collect and verify campus locations
-- [ ] Build landing page and game interface
-- [ ] Implement map interaction and scoring
+- [x] Build landing page and warm-up interface
+- [x] Implement warm-up pin placement and distance scoring
 - [ ] Add five-round sessions and results
 - [ ] Deploy playable MVP
 - [ ] Add panoramas, accounts and daily challenges
