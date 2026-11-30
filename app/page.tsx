@@ -1,87 +1,198 @@
+import Image from "next/image";
 import {
+  ArrowRight,
+  BookOpen,
+  Camera,
+  ChevronRight,
+  Crosshair,
+  Flag,
+  Gamepad2,
+  Grid2X2,
+  Layers,
+  LockKeyhole,
   MapPin,
-  Globe2,
-  Users,
-  Trophy,
-  ArrowUpRight,
-  Compass,
-  Play,
+  ScanEye,
+  Target,
 } from "lucide-react";
+import Wordmark from "./components/wordmark";
+import tower from "../public/images/water-tower.webp";
+
+const modes = [
+  {
+    id: "classic",
+    title: "Classic",
+    status: "In development",
+    description: "Five rounds. One campus.",
+  },
+  {
+    id: "daily",
+    title: "Daily Challenge",
+    status: "Coming soon",
+    description: "The same campus challenge for every Anteater, every day.",
+  },
+  {
+    id: "multiplayer",
+    title: "Multiplayer",
+    status: "Coming soon",
+    description: "Go head-to-head with friends and see who knows UCI best.",
+  },
+] as const;
+
+const steps = [
+  {
+    icon: ScanEye,
+    title: "Study the scene",
+    text: "Look for architecture, signs, and other clues in the campus photo.",
+  },
+  {
+    icon: MapPin,
+    title: "Drop your pin",
+    text: "Pick the landmark’s spot on the campus map. Move your pin until you’re ready.",
+  },
+  {
+    icon: Target,
+    title: "Check the distance",
+    text: "Lock in your guess to reveal the landmark. A closer pin earns more points.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="homepage">
-      <header className="navbar">
-        <a href="/" className="logo">
-          <MapPin size={30} />
-          ZOT<span>GUESSER</span>
-        </a>
-
-        <nav className="nav-links">
-          <a href="#modes" className="active">Play</a>
-          <a href="#modes">Multiplayer</a>
-          <a href="#modes">Challenges</a>
-        </nav>
-
-        <span className="campus-tag">UC IRVINE</span>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="masthead">
+        <div className="wrap masthead-inner">
+          <Wordmark />
+          <nav className="main-nav" aria-label="Main navigation">
+            <a href="/" aria-current="page">
+              <Gamepad2 />
+              Lobby
+            </a>
+            <a href="#modes">
+              <Layers />
+              Modes
+            </a>
+            <a href="#guide">
+              <BookOpen />
+              How to play
+            </a>
+          </nav>
+          <div className="campus-id">
+            <Crosshair size={16} />
+            <span>UC IRVINE</span>
+          </div>
+        </div>
       </header>
-
-      <section className="hero">
-        <div className="eyebrow">
-          <Compass size={17} />
-          THE ANTEATER CHALLENGE
+      <main id="main">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-photo">
+            <Image
+              src={tower}
+              alt="The UCI water tower above campus trees beneath a cloud-filled sky"
+              fill
+              sizes="100vw"
+              preload
+            />
+          </div>
+          <div className="hero-shade" />
+          <div className="wrap hero-inner">
+            <div className="hero-copy">
+              <p className="eyebrow">
+                <Crosshair size={17} />
+                THE UCI CAMPUS CHALLENGE
+              </p>
+              <h1 id="hero-title">
+                Know your
+                <br />
+                <em>campus?</em>
+              </h1>
+              <p className="hero-description">
+                Spot the landmark, drop a pin, and see how well you really know UC Irvine.
+              </p>
+              <div className="hero-actions">
+                <a href="#modes" className="action action-primary">
+                  <Gamepad2 size={17} />
+                  Explore modes
+                  <ArrowRight size={19} />
+                </a>
+                <a className="quiet-link" href="#guide">
+                  How to play
+                  <ChevronRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="photo-focus" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="photo-caption">
+            <Camera size={15} />
+            <span>UCI Water Tower</span>
+          </div>
+        </section>
+        <section className="modes-section" id="modes" aria-labelledby="modes-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <Grid2X2 aria-hidden="true" />
+              <h2 id="modes-title">Game modes</h2>
+              <span className="heading-line" />
+            </div>
+            <div className="modes-grid">
+              {modes.map(({ id, title, status, description }) => (
+                <div key={id} className={`mode mode-${id}`}>
+                  <span className="mode-art" aria-hidden="true" />
+                  <span className="mode-content">
+                    <span className="mode-status">
+                      <LockKeyhole size={10} />
+                      {status}
+                    </span>
+                    <span className="mode-title">{title}</span>
+                    <span className="mode-description">{description}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="guide-section" id="guide" aria-labelledby="guide-title">
+          <div className="wrap">
+            <div className="section-heading">
+              <Flag aria-hidden="true" />
+              <h2 id="guide-title">How to play</h2>
+              <span className="heading-line" />
+            </div>
+            <ol className="guide-steps">
+              {steps.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <Icon className="guide-icon" aria-hidden="true" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </main>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <Wordmark />
+          <p>An independent UC Irvine student project.</p>
+          <a href="/credits.txt" className="footer-credits">
+            Image credits
+          </a>
+          <span className="footer-coordinates">
+            <MapPin size={13} />
+            33.64° N &nbsp; 117.84° W
+          </span>
         </div>
-
-        <h1>
-          KNOW YOUR
-          <br />
-          <span>CAMPUS?</span>
-        </h1>
-
-        <p>
-          One campus. Countless locations.
-          <br />
-          Prove you know UCI better than anyone.
-        </p>
-
-        <a href="#modes" className="play-button">
-          <Play size={21} fill="currentColor" />
-          PLAY NOW
-          <ArrowUpRight size={20} />
-        </a>
-
-        <div className="hero-caption">
-          FREE TO PLAY · BUILT FOR ANTEATERS
-        </div>
-      </section>
-
-      <section id="modes" className="modes">
-        <div className="mode-card">
-          <Globe2 size={30} />
-          <h2>Classic</h2>
-          <p>Five rounds. One campus.</p>
-          <span>IN DEVELOPMENT</span>
-        </div>
-
-        <div className="mode-card">
-          <Users size={30} />
-          <h2>Multiplayer</h2>
-          <p>Challenge your friends.</p>
-          <span>COMING SOON</span>
-        </div>
-
-        <div className="mode-card">
-          <Trophy size={30} />
-          <h2>Daily Challenge</h2>
-          <p>Compete against other Anteaters.</p>
-          <span>COMING SOON</span>
-        </div>
-      </section>
-
-      <footer>
-        <span>33.64° N — 117.84° W</span>
-        <span>BUILT FOR ANTEATERS.</span>
       </footer>
-    </main>
+    </>
   );
 }
