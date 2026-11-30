@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #ffd54a;
+  --navy: #071321;
+  --white: #f6f6f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--white);
+  background: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.homepage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 19, 33, 0.94),
+      rgba(7, 19, 33, 0.48),
+      rgba(7, 19, 33, 0.12)
+    ),
+    linear-gradient(
+      0deg,
+      #071321 0%,
+      transparent 45%
+    ),
+    url("/water-tower.jpg") center center / cover no-repeat;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 5%;
+  padding: 20px 28px;
+  background: rgba(7, 19, 33, 0.85);
+  backdrop-filter: blur(15px);
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 950;
+  letter-spacing: -2px;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span,
+.logo svg {
+  color: var(--gold);
+}
+
+.logo span {
+  margin-left: -8px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #b8c2cf;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+  color: var(--gold);
+}
+
+.campus-tag {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.hero {
+  padding: 90px 8% 60px;
+  flex: 1;
+  animation: appear 0.8s ease-out;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  margin: 25px 0;
+  font-size: clamp(65px, 9vw, 145px);
+  font-weight: 950;
+  font-stretch: condensed;
+  letter-spacing: -0.065em;
+  line-height: 0.88;
+  font-style: italic;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  font-size: 19px;
+  color: #c6cfdb;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 19px 38px;
+  background: var(--gold);
+  color: #071321;
+  font-size: 17px;
+  font-weight: 900;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.play-button:hover {
+  transform: translateY(-4px);
+  background: #ffe682;
+}
+
+.hero-caption {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a4b0bf;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 8% 45px;
+}
+
+.mode-card {
+  background: #101e2ddd;
+  border: 1px solid #ffffff18;
+  border-radius: 10px;
+  padding: 25px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mode-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.mode-card svg {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.mode-card h2 {
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.mode-card p {
+  color: #a8b4c4;
+  font-size: 14px;
+}
+
+.mode-card span {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 8%;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8593a5;
+  border-top: 1px solid #ffffff15;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links,
+  .campus-tag {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  .modes {
+    grid-template-columns: 1fr;
+  }
+
+  .homepage {
+    background-position: 65% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
