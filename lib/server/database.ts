@@ -22,6 +22,18 @@ export async function connectDatabase(url: string, authToken?: string): Promise<
         )`,
         "CREATE INDEX IF NOT EXISTS runs_owner ON runs(owner)",
         "CREATE INDEX IF NOT EXISTS runs_expiry ON runs(expires_at)",
+        `CREATE TABLE IF NOT EXISTS parties (
+          id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, creator TEXT NOT NULL REFERENCES accounts(id),
+          request_id TEXT NOT NULL, deck TEXT NOT NULL, expires_at INTEGER NOT NULL, UNIQUE(creator, request_id)
+        )`,
+        "CREATE INDEX IF NOT EXISTS parties_expiry ON parties(expires_at)",
+        `CREATE TABLE IF NOT EXISTS party_members (
+          party_id TEXT NOT NULL REFERENCES parties(id) ON DELETE CASCADE,
+          account_id TEXT NOT NULL REFERENCES accounts(id),
+          run_id TEXT NOT NULL UNIQUE REFERENCES runs(id) ON DELETE CASCADE,
+          PRIMARY KEY(party_id, account_id)
+        )`,
+        "CREATE INDEX IF NOT EXISTS parties_of_account ON party_members(account_id)",
       ],
       "write",
     );
