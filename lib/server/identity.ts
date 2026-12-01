@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { findAccount, sessionSeconds } from "./accounts";
+import { findAccount, newToken, sessionSeconds, tokenHash } from "./accounts";
 import { database } from "./database";
 
 export const sessionCookie = "zg_session";
@@ -14,4 +14,14 @@ export const cookieOptions = {
 export async function currentAccount() {
   const token = (await cookies()).get(sessionCookie)?.value;
   return token ? findAccount(await database(), token) : null;
+}
+
+export async function guestKey(create = false) {
+  const jar = await cookies();
+  let token = jar.get("zg_guest")?.value;
+  if (!token && create) {
+    token = newToken();
+    jar.set("zg_guest", token, cookieOptions);
+  }
+  return token ? "g:" + tokenHash(token) : null;
 }

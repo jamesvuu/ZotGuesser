@@ -18,14 +18,16 @@ import {
   UserRound,
 } from "lucide-react";
 import Wordmark from "./components/wordmark";
+import SubmitButton from "./components/submit-button";
+import { playClassic } from "./play/actions";
 import tower from "../public/images/water-tower.webp";
 
 const modes = [
   {
     id: "classic",
     title: "Classic",
-    status: "Warm-up available",
-    description: "Solo campus guessing. Take the one-round warm-up for a spin.",
+    status: "Play solo",
+    description: "Five campus landmarks. Drop a pin at each and chase 25,000 points.",
   },
   {
     id: "daily",
@@ -115,15 +117,17 @@ export default function Home() {
                 Spot the landmark, drop a pin, and see how well you really know UC Irvine.
               </p>
               <div className="hero-actions">
-                <Link href="/practice" className="action action-primary">
-                  <Play size={17} fill="currentColor" />
-                  Play warm-up
-                  <ArrowRight size={19} />
-                </Link>
-                <a className="quiet-link" href="#modes">
-                  Explore modes
+                <form action={playClassic}>
+                  <SubmitButton className="action action-primary">
+                    <Play size={17} fill="currentColor" />
+                    Play Classic
+                    <ArrowRight size={19} />
+                  </SubmitButton>
+                </form>
+                <Link className="quiet-link" href="/practice">
+                  Try the warm-up
                   <ChevronRight size={16} />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -167,14 +171,14 @@ export default function Home() {
                   </>
                 );
                 return available ? (
-                  <Link
-                    key={id}
-                    href="/practice"
-                    className={`mode mode-${id}`}
-                    aria-label="Classic: play the one-round warm-up"
-                  >
-                    {content}
-                  </Link>
+                  <form key={id} action={playClassic} className="mode-form">
+                    <SubmitButton
+                      className={`mode mode-${id}`}
+                      aria-label="Play five-round Classic"
+                    >
+                      {content}
+                    </SubmitButton>
+                  </form>
                 ) : (
                   <div key={id} className={`mode mode-${id}`}>
                     {content}

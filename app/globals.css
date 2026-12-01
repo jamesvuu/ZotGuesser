@@ -417,6 +417,15 @@ button:focus-visible,
   --mode-color: #99e6e2;
   border-color: #315053;
 }
+.mode-form {
+  display: grid;
+  min-width: 0;
+}
+.mode-form .mode {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
 .mode-multiplayer {
   --mode-bg: #2a1b19;
   --mode-color: #ffb698;

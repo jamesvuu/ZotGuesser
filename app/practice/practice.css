@@ -385,12 +385,25 @@
 }
 
 @media (max-width: 440px) {
-  .round-status {
-    gap: 5px;
+  .practice-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
   }
-  .round-status b,
+  .practice-header .back-link {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .round-status {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    gap: 8px;
+  }
   .round-status .status-dot {
     display: none;
+  }
+  .round-status span:last-child:not(.status-dot) {
+    margin-left: auto;
   }
   .practice-header {
     gap: 10px;

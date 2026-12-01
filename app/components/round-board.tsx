@@ -75,6 +75,7 @@ export default function RoundBoard({
   const [error, setError] = useState("");
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const photo = photos[photoIndex];
+  const displayedPin = (result && initialPin) || guess;
 
   function placePin(event: MouseEvent<HTMLButtonElement>) {
     if (event.detail === 0) {
@@ -224,7 +225,7 @@ export default function RoundBoard({
             <span className="north" aria-hidden="true">
               <Navigation2 size={14} fill="currentColor" />N
             </span>
-            {guess && result && (
+            {displayedPin && result && (
               <svg
                 className="guess-line"
                 viewBox="0 0 100 100"
@@ -232,16 +233,16 @@ export default function RoundBoard({
                 aria-hidden="true"
               >
                 <line
-                  x1={guess.x}
-                  y1={guess.y}
+                  x1={displayedPin.x}
+                  y1={displayedPin.y}
                   x2={result.actual.x}
                   y2={result.actual.y}
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
             )}
-            {guess && (
-              <span className="guess-marker" style={atPoint(guess)}>
+            {displayedPin && (
+              <span className="guess-marker" style={atPoint(displayedPin)}>
                 <MapPin size={27} fill="currentColor" aria-label="Your pin" />
               </span>
             )}
