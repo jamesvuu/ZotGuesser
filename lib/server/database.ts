@@ -15,6 +15,13 @@ export async function connectDatabase(url: string, authToken?: string): Promise<
         "CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at)",
         "CREATE TABLE IF NOT EXISTS attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, until_ms INTEGER NOT NULL)",
         "CREATE INDEX IF NOT EXISTS attempts_expiry ON attempts(until_ms)",
+        `CREATE TABLE IF NOT EXISTS runs (
+          id TEXT PRIMARY KEY, owner TEXT NOT NULL, deck TEXT NOT NULL,
+          cursor INTEGER NOT NULL DEFAULT 0, answers TEXT NOT NULL DEFAULT '[]',
+          expires_at INTEGER NOT NULL
+        )`,
+        "CREATE INDEX IF NOT EXISTS runs_owner ON runs(owner)",
+        "CREATE INDEX IF NOT EXISTS runs_expiry ON runs(expires_at)",
       ],
       "write",
     );
