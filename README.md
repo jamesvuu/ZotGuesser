@@ -4,13 +4,34 @@
 
 ZotGuess is a GeoGuessr-inspired web game that challenges players to identify real locations across the UC Irvine campus. Explore campus imagery, place a pin on an interactive map, and earn points based on how close your guess is to the actual location.
 
-The lobby and a one-round Classic warm-up are playable. The warm-up offers two views of one landmark, a campus map, and a distance-based score. Five-round games and competitive modes are on the roadmap.
+Play a five-round Classic game as a guest, try the one-round warm-up, or make an account to compete in a private party.
 
 ## Run locally
 
-With Node.js 22.13+ or 24, run `npm ci`, then `npm run dev`. Open `http://localhost:3000`. Run `npm test` for the map and scoring checks. To run the production version, use `npm run build` followed by `npm start`. The warm-up includes its photos, fonts and map and needs no API keys.
+With Node.js 22.13+ or 24, run `npm ci`, then `npm run dev`. Open `http://localhost:3000`. The first account or game creates a local SQLite database at `.data/zotguesser.sqlite`. Run `npm test` to check the catalog, scoring, account sessions, game progression and party membership. To test the production version, run `npm run build` followed by `npm start`.
 
 The supplied water-tower photo was extended to widescreen for the lobby. Photography licenses and map attribution are in the [asset credits](public/credits.txt).
+
+## Play a private party
+
+1. Open **Parties** and sign in or create a username and password.
+2. Select **Create party**. Share the six-digit code or copy the invite link.
+3. Friends sign in on the same site, enter the code, and select **Join party**. Invite links fill in the code.
+4. Each player selects **Play my five rounds**. The party shares one shuffled set of landmarks. Each player submits their own pins and can resume from **Parties**.
+5. Open **Party standings** to compare completed scores. Standings refresh while the page is visible, and **Refresh** updates them immediately.
+
+A party holds up to eight accounts. Players have one attempt per party and seven days to finish. To try both sides locally, open the same development server in two browser profiles and use a different account in each.
+
+## Host with shared storage
+
+Run the Next.js app on a Node.js host with HTTPS so players on different devices can reach the same site and use secure session cookies. A single long-running instance can keep its SQLite file on a persistent volume. For Vercel or multiple instances, point every instance at the same remote libSQL database using the server environment variables below. The app creates its tables when it connects.
+
+| Variable | Value |
+| --- | --- |
+| `ZOT_DATABASE_URL` | Remote libSQL database URL, or a `file:` URL on a persistent volume |
+| `ZOT_DATABASE_AUTH_TOKEN` | Read/write token for the remote database |
+
+Host configuration is illustrated in [.env.example](.env.example).
 
 ## ✨ Why I'm Building This
 
@@ -21,44 +42,42 @@ As a UCI student, I wanted to create a fun way for Anteaters to explore campus, 
 ### Campus Exploration
 
 - Real campus photography, with interactive 360° panoramas planned.
-- Locations ranging from recognizable landmarks to hidden walkways.
-- Interactive campus map with zoom, pan and guess markers.
+- Five mapped landmarks across central UCI, each with credited photography.
+- An expandable campus map with pointer and keyboard pin placement.
 
 ### Classic Mode
 
-- Five randomly selected locations per game.
+- Five distinct landmarks in shuffled order. The same guest browser can resume a Classic run for seven days.
 - Distance-based scoring, up to 5,000 points per round.
 - Round-by-round results and a final score out of 25,000.
 
-### Competitive Play (Planned)
+### Competitive Play
 
-- Daily challenges with the same locations for everyone.
-- Leaderboards and personal bests.
-- Multiplayer challenges and private rooms.
+- Private party codes and shared rounds, with individual progress and a members-only scoreboard.
+- Daily challenges and campus-wide leaderboards are planned.
 
-## 🛠️ Planned Architecture
+## Implementation
 
 | Layer | Technology |
 | --- | --- |
 | Frontend | Next.js, React, TypeScript |
-| Styling | Tailwind CSS |
-| Campus map | Leaflet with a licensed map tile provider |
-| Panorama viewer | Pannellum |
-| Backend | Next.js route handlers |
-| Database | Supabase / PostgreSQL |
-| Image storage | Supabase Storage |
-| Hosting | Vercel |
-| Testing | Vitest, Playwright |
+| Styling | CSS and self-hosted fonts |
+| Campus map | Local rendering of OpenStreetMap data |
+| Backend | Next.js Server Actions with server-side scoring |
+| Database | SQLite locally or remote libSQL for shared hosting |
+| Media | Optimized campus WebPs served by Next.js |
+| Testing | Node test runner with isolated databases |
 
 ## 🗺️ Roadmap
 
 - [ ] Collect and verify campus locations
 - [x] Build landing page and warm-up interface
 - [x] Implement warm-up pin placement and distance scoring
-- [ ] Add five-round sessions and results
+- [x] Add five-round sessions and results
 - [ ] Deploy playable MVP
-- [ ] Add panoramas, accounts and daily challenges
-- [ ] Introduce leaderboards and multiplayer
+- [x] Add accounts and private party standings
+- [ ] Capture or license a real 360° campus panorama and add a drag-to-look viewer
+- [ ] Add daily challenges and campus-wide leaderboards
 
 ## 🤝 Contributing
 
