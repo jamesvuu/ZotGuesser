@@ -1,0 +1,65 @@
+import { createClient, type Client } from "@libsql/client";
+import { mkdir } from "node:fs/promises";
+
+export async function connectDatabase(url: string, authToken?: string): Promise<Client> {
+  const db = createClient({ url, authToken });
+  try {
+    await db.batch(
+      [
+        `CREATE TABLE IF NOT EXISTS accounts (
+        id TEXT PRIMARY KEY, username TEXT NOT NULL COLLATE NOCASE UNIQUE, password_hash TEXT NOT NULL
+      )`,
+        `CREATE TABLE IF NOT EXISTS sessions (
+        token_hash TEXT PRIMARY KEY, account_id TEXT NOT NULL REFERENCES accounts(id), expires_at INTEGER NOT NULL
+      )`,
+        "CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires_at)",
+        "CREATE TABLE IF NOT EXISTS attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, until_ms INTEGER NOT NULL)",
+        "CREATE INDEX IF NOT EXISTS attempts_expiry ON attempts(until_ms)",
+      ],
+      "write",
+    );
+    return db;
+  } catch (error) {
+    db.close();
+    throw error;
+  }
+}
+
+let connection: Promise<Client> | undefined;
+
+export function database() {
+  if (!connection) {
+    connection = (async () => {
+      if (process.env.ZOT_DATABASE_URL) {
+        return connectDatabase(process.env.ZOT_DATABASE_URL, process.env.ZOT_DATABASE_AUTH_TOKEN);
+      }
+      if (process.env.VERCEL)
+        throw new Error("Configure ZOT_DATABASE_URL for persistent storage on Vercel.");
+      await mkdir(".data", { recursive: true });
+      return connectDatabase("file:.data/zotguesser.sqlite");
+    })().catch((error) => {
+      connection = undefined;
+      throw error;
+    });
+  }
+  return connection;
+}
+
+export class InputError extends Error {}
+
+/** Count attempts atomically across application instances. */
+export async function takeAttempt(db: Client, key: string, limit: number, windowMs: number) {
+  const now = Date.now();
+  const [, attempt] = await db.batch(
+    [
+      { sql: "DELETE FROM attempts WHERE until_ms <= ?", args: [now] },
+      {
+        sql: `INSERT INTO attempts(key, count, until_ms) VALUES (?, 1, ?)
+            ON CONFLICT(key) DO UPDATE SET count = count + 1 WHERE count < ?`,
+        args: [key, now + windowMs, limit],
+      },
+    ],
+    "write",
+  );
+  if (!attempt.rowsAffected) throw new InputError("Too many attempts. Please try again later.");
+}
