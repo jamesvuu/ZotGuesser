@@ -9,7 +9,7 @@ import {
   Flag,
   Gamepad2,
   Grid2X2,
-  Layers,
+  UsersRound,
   LockKeyhole,
   MapPin,
   Play,
@@ -37,9 +37,9 @@ const modes = [
   },
   {
     id: "multiplayer",
-    title: "Multiplayer",
-    status: "Coming soon",
-    description: "Go head-to-head with friends and see who knows UCI best.",
+    title: "Private party",
+    status: "Play with friends",
+    description: "Create a party or join with a six-digit code. Same five landmarks for everyone.",
   },
 ] as const;
 
@@ -75,10 +75,10 @@ export default function Home() {
               <Gamepad2 />
               Lobby
             </a>
-            <a href="#modes">
-              <Layers />
-              Modes
-            </a>
+            <Link href="/parties">
+              <UsersRound />
+              Parties
+            </Link>
             <a href="#guide">
               <BookOpen />
               How to play
@@ -151,7 +151,7 @@ export default function Home() {
             </div>
             <div className="modes-grid">
               {modes.map(({ id, title, status, description }) => {
-                const available = id === "classic";
+                const available = id !== "daily";
                 const content = (
                   <>
                     <span className="mode-art" aria-hidden="true" />
@@ -170,7 +170,18 @@ export default function Home() {
                     )}
                   </>
                 );
-                return available ? (
+                if (id === "multiplayer")
+                  return (
+                    <Link
+                      key={id}
+                      href="/parties"
+                      className="mode mode-multiplayer"
+                      aria-label="Create or join a private party"
+                    >
+                      {content}
+                    </Link>
+                  );
+                return id === "classic" ? (
                   <form key={id} action={playClassic} className="mode-form">
                     <SubmitButton
                       className={`mode mode-${id}`}

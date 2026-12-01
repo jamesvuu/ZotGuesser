@@ -24,6 +24,9 @@ export default async function AccountPage({
         <p className="menu-intro">
           Signed in as <strong>{account.username}</strong>.
         </p>
+        <Link className="action action-primary" href="/parties">
+          Private parties
+        </Link>
         <form action={logout}>
           <button className="text-button">Sign out</button>
         </form>

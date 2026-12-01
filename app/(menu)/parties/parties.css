@@ -1,0 +1,126 @@
+.party-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.party-options .menu-panel {
+  margin: 0;
+  align-content: space-between;
+}
+.party-options h2,
+.standings-heading,
+.invite-controls,
+.party-play {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.party-options h2 svg {
+  color: var(--gold);
+}
+.party-options form > p:not(.form-error) {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+.action-secondary {
+  border: 1px solid #607178;
+  background: #22323a;
+  color: var(--white);
+}
+.action-secondary:hover {
+  background: #30434c;
+}
+.party-list {
+  margin-top: 32px;
+}
+.party-list ul {
+  list-style: none;
+  padding: 0;
+}
+.party-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.party-list b {
+  margin-left: auto;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.party-code {
+  display: block;
+  margin-block: 8px 17px;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  font: 700 clamp(45px, 8vw, 70px)/1 var(--display);
+  user-select: all;
+}
+.invite-controls,
+.party-play,
+.standings-heading {
+  flex-wrap: wrap;
+}
+.invite-controls button,
+.refresh-standings {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  min-height: 38px;
+  border: 1px solid #42545e;
+  border-radius: 5px;
+  background: #1a2830;
+  color: var(--white);
+  font-size: 13px;
+}
+.invite-controls [role="status"] {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.party-play {
+  margin-block: 22px;
+  gap: 20px;
+}
+.standings-heading > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.refresh-standings {
+  margin-left: auto;
+}
+.standings {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin-top: 16px;
+}
+.standings th,
+.standings td {
+  text-align: right;
+  padding: 10px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.standings th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.standings small {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+@media (max-width: 620px) {
+  .party-options {
+    grid-template-columns: 1fr;
+  }
+  .standings {
+    font-size: 12px;
+  }
+}

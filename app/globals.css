@@ -515,11 +515,15 @@ button:focus-visible,
   background: var(--gold);
   color: var(--ink);
 }
-.mode-classic:hover {
-  border-color: var(--gold);
+.mode:is(a, button):hover {
+  border-color: var(--mode-color);
 }
-.mode-classic:hover .mode-art {
+.mode:is(a, button):hover .mode-art {
   transform: scale(1.035);
+}
+.mode-multiplayer .mode-go,
+.mode-multiplayer .status-dot {
+  background: var(--mode-color);
 }
 
 .guide-section {

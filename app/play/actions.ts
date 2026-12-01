@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import type { Point } from "../practice/geography";
 import { database, InputError } from "../../lib/server/database";
-import { guestKey } from "../../lib/server/identity";
+import { guestKey, runIdentity } from "../../lib/server/identity";
 import { startSolo, updateRun } from "../../lib/server/runs";
 
 export async function playClassic() {
@@ -13,12 +13,12 @@ export async function playClassic() {
 }
 
 export async function playTurn(id: string, round: number, pin?: Point) {
-  const owner = await guestKey();
-  if (!owner) throw new InputError("This game is unavailable.");
+  const viewer = await runIdentity(id);
+  if (!viewer) throw new InputError("This game is unavailable.");
   return updateRun(
     await database(),
     id,
-    owner,
+    viewer.owner,
     round,
     pin === undefined ? { kind: "next" } : { kind: "guess", pin },
   );
