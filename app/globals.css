@@ -158,19 +158,32 @@ button:focus-visible,
   inset-inline: 0;
   background: var(--gold);
 }
-.campus-id {
-  margin-left: auto;
-  display: flex;
+.account-link {
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: #e4e6df;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.15em;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 8px 12px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
 }
-.campus-id svg {
+.account-link svg,
+.account-link:hover {
   color: var(--gold);
+}
+@media (max-width: 720px) {
+  .masthead-inner .account-link {
+    width: 40px;
+    padding: 0;
+    margin-left: 0;
+  }
+  .account-link span {
+    display: none;
+  }
 }
 
 /* Campus photograph */
@@ -622,8 +635,7 @@ button:focus-visible,
   .main-nav a {
     font-size: 12px;
   }
-  .main-nav a svg,
-  .campus-id {
+  .main-nav a svg {
     display: none;
   }
   .hero-inner {
@@ -675,6 +687,9 @@ button:focus-visible,
 }
 
 @media (max-width: 520px) {
+  .masthead-inner {
+    gap: 8px;
+  }
   .main-nav {
     gap: 14px;
   }

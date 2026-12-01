@@ -15,6 +15,7 @@ import {
   Play,
   ScanEye,
   Target,
+  UserRound,
 } from "lucide-react";
 import Wordmark from "./components/wordmark";
 import tower from "../public/images/water-tower.webp";
@@ -81,10 +82,10 @@ export default function Home() {
               How to play
             </a>
           </nav>
-          <div className="campus-id">
-            <Crosshair size={16} />
-            <span>UC IRVINE</span>
-          </div>
+          <Link href="/account" className="account-link" aria-label="Player account">
+            <UserRound size={17} />
+            <span>Account</span>
+          </Link>
         </div>
       </header>
       <main id="main">
