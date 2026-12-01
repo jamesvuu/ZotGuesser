@@ -19,30 +19,10 @@ import {
   Trophy,
 } from "lucide-react";
 import Wordmark from "../components/wordmark";
-import scene from "../../public/practice/scene-1.webp";
-import secondScene from "../../public/practice/scene-1-alt.webp";
+import type { CluePhoto } from "../../lib/game/catalog";
 import campusMap from "../../public/practice/campus-map.webp";
 import { pointOnMap, type Point } from "./geography";
 import { revealLandmark } from "./guess";
-
-const photos = [
-  {
-    image: scene,
-    alt: "A broad outdoor stairway and pine trees beside a concrete building with tall recessed windows.",
-    author: "Mikejuinwind123",
-    source: "https://commons.wikimedia.org/wiki/File:UC_Irvine,_Langson_Library.JPG",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-  },
-  {
-    image: secondScene,
-    alt: "A second view of the building’s repeating concrete arches and shaded ground floor.",
-    author: "TFNorman",
-    source: "https://commons.wikimedia.org/wiki/File:UCILibrary.jpg",
-    license: "Public domain",
-    licenseUrl: "https://commons.wikimedia.org/wiki/File:UCILibrary.jpg#Summary",
-  },
-];
 
 const mapLabels = [
   { name: "Aldrich Park", at: pointOnMap(33.64594, -117.8428) },
@@ -56,7 +36,7 @@ const clamp = (value: number) => Math.min(100, Math.max(0, value));
 const atPoint = (point: Point) => ({ left: `${point.x}%`, top: `${point.y}%` });
 type Result = Awaited<ReturnType<typeof revealLandmark>>;
 
-export default function Warmup() {
+export default function Warmup({ photos }: { photos: CluePhoto[] }) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [guess, setGuess] = useState<Point | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -137,7 +117,7 @@ export default function Warmup() {
         <section className="clue" aria-labelledby="clue-title">
           <div className="clue-picture">
             <Image
-              src={photo.image}
+              src={photo.src}
               alt={photo.alt}
               fill
               sizes="100vw"
@@ -165,9 +145,7 @@ export default function Warmup() {
             <div className="photo-credit">
               <Camera size={12} />
               Photo by{" "}
-              <a href={photo.source} target="_blank" rel="noreferrer">
-                {photo.author}
-              </a>
+              {photo.author}
               <span>·</span>
               <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
                 {photo.license}

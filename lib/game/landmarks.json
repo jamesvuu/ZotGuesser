@@ -1,0 +1,25 @@
+[
+  {
+    "id": "campus-01",
+    "name": "Langson Library",
+    "latitude": 33.64713,
+    "longitude": -117.84109,
+    "coordinateSource": "https://www.openstreetmap.org/way/171169252",
+    "photos": [
+      {
+        "src": "/practice/scene-1.webp",
+        "alt": "A broad outdoor stairway and pine trees beside a concrete building with tall recessed windows.",
+        "author": "Mikejuinwind123",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      {
+        "src": "/practice/scene-1-alt.webp",
+        "alt": "A second view of the building’s repeating concrete arches and shaded ground floor.",
+        "author": "TFNorman",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  }
+]
