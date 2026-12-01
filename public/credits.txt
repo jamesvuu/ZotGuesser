@@ -21,3 +21,27 @@ Map data © OpenStreetMap contributors, available under the Open Database
 License. The warm-up uses a local rendering of the campus data.
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
+
+Classic photograph, scene 2
+“UCI Bren Events Center Basketball Court 2008.jpg” by BirdKr at en.wikipedia, via Wikimedia Commons.
+Resized and converted to WebP. Metadata removed. This copy is available under CC BY-SA 3.0.
+https://commons.wikimedia.org/wiki/File:UCI_Bren_Events_Center_Basketball_Court_2008.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Classic photograph, scene 3
+“Engineering Tower 2025.jpg” by Alexliwiththe3, via Wikimedia Commons.
+Cropped to a landscape frame, converted to sRGB, and resized for WebP. Metadata removed. This copy is available under CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Engineering_Tower_2025.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 4
+“UCI Science Library.jpg” by DHN, via Wikimedia Commons.
+Resized and converted to WebP. Metadata removed. Released into the public domain.
+https://commons.wikimedia.org/wiki/File:UCI_Science_Library.jpg
+https://commons.wikimedia.org/wiki/File:UCI_Science_Library.jpg#mw-imagepage-content
+
+Classic photograph, scene 5
+“UCI Student Center.jpg” by SinisterLizard, via Wikimedia Commons.
+Converted to sRGB and resized for WebP. Metadata removed. This copy is available under CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:UCI_Student_Center.jpg
+https://creativecommons.org/licenses/by-sa/4.0/

@@ -21,5 +21,69 @@
         "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
       }
     ]
+  },
+  {
+    "id": "campus-02",
+    "name": "Bren Events Center",
+    "latitude": 33.649413,
+    "longitude": -117.847017,
+    "coordinateSource": "https://www.openstreetmap.org/way/1037004309",
+    "photos": [
+      {
+        "src": "/practice/scene-2.webp",
+        "alt": "From high in the stands, blue seats wrap around a hardwood basketball court beneath a scoreboard and rows of banners.",
+        "author": "BirdKr at en.wikipedia",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    ]
+  },
+  {
+    "id": "campus-03",
+    "name": "Engineering Tower",
+    "latitude": 33.644745,
+    "longitude": -117.84113,
+    "coordinateSource": "https://www.openstreetmap.org/way/157979856",
+    "photos": [
+      {
+        "src": "/practice/scene-3.webp",
+        "alt": "A concrete tower stands on thick columns above a white-railed walkway. Its recessed windows form vertical bands.",
+        "author": "Alexliwiththe3",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
+  },
+  {
+    "id": "campus-04",
+    "name": "Science Library",
+    "latitude": 33.645862,
+    "longitude": -117.846871,
+    "coordinateSource": "https://www.openstreetmap.org/relation/2275965",
+    "photos": [
+      {
+        "src": "/practice/scene-4.webp",
+        "alt": "Two banks of dark windows rise beneath wide roof overhangs. A paved plaza leads to an open passage through the pink facade.",
+        "author": "DHN",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  {
+    "id": "campus-05",
+    "name": "Student Center",
+    "latitude": 33.64935,
+    "longitude": -117.842528,
+    "coordinateSource": "https://www.openstreetmap.org/way/157979894",
+    "photos": [
+      {
+        "src": "/practice/scene-5.webp",
+        "alt": "Tables and planters line a brick-colored plaza between tan buildings. A tall blue metal canopy frames the doors at the far end.",
+        "author": "SinisterLizard",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
   }
 ]
