@@ -27,7 +27,7 @@ const modes = [
     id: "classic",
     title: "Classic",
     status: "Play solo",
-    description: "Five campus landmarks. Drop a pin at each and chase 25,000 points.",
+    description: "Five rounds. 17 locations. Chase a perfect 25,000 points.",
   },
   {
     id: "daily",
@@ -52,7 +52,7 @@ const steps = [
   {
     icon: MapPin,
     title: "Drop your pin",
-    text: "Pick the landmark’s spot on the campus map. Move your pin until you’re ready.",
+    text: "Check the map prompt. Pin the landmark or the spot where the photographer stood.",
   },
   {
     icon: Target,
@@ -114,7 +114,7 @@ export default function Home() {
                 <em>campus?</em>
               </h1>
               <p className="hero-description">
-                Spot the landmark, drop a pin, and see how well you really know UC Irvine.
+                Explore 17 UC Irvine locations. Drop five pins. How close can you get?
               </p>
               <div className="hero-actions">
                 <form action={playClassic}>

@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Camera,
-  Crosshair,
+  ChevronDown,
   Flag,
   Map as MapIcon,
   MapPin,
@@ -18,6 +18,7 @@ import {
   SwitchCamera,
   Trophy,
 } from "lucide-react";
+import SceneViewer from "./scene-viewer";
 import Wordmark from "./wordmark";
 import type { CluePhoto, scoreLandmark } from "../../lib/game/catalog";
 import campusMap from "../../public/practice/campus-map.webp";
@@ -70,11 +71,18 @@ export default function RoundBoard({
 }: RoundBoardProps) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [guess, setGuess] = useState<Point | null>(initialPin);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 760px)").matches) setHidden(true);
+  }, []);
   const [expanded, setExpanded] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const photo = photos[photoIndex];
+  const target = "cameraPosition" in photo && photo.cameraPosition
+    ? "Pin the camera position"
+    : "Pin the landmark";
   const displayedPin = (result && initialPin) || guess;
 
   function placePin(event: MouseEvent<HTMLButtonElement>) {
@@ -136,34 +144,31 @@ export default function RoundBoard({
   }
 
   return (
-    <div className="practice">
+    <div className={result ? "practice revealed" : "practice"}>
       <header className="practice-header">
         <Wordmark />
         <Link className="back-link" href={backHref}>
           <ArrowLeft size={15} />
           {backLabel}
         </Link>
-        <span className="round-status">
-          <span className="status-dot" />
-          {mode}{" "}
-          <b>
-            {round} / {rounds}
-          </b>
-          {totalScore !== undefined && <span>{totalScore.toLocaleString("en-US")} pts</span>}
-        </span>
+        <div className="round-status">
+          <div className="round-progress">
+            <span>{mode} · Round {round}/{rounds}</span>
+            <div aria-hidden="true">
+              {Array.from({ length: rounds }, (_, i) => (
+                <i key={i} data-active={i < round} />
+              ))}
+            </div>
+          </div>
+          <b><Trophy size={16} />{(totalScore ?? result?.points ?? 0).toLocaleString("en-US")} pts</b>
+        </div>
       </header>
       <main className="practice-stage">
         <section className="clue" aria-labelledby="clue-title">
-          <div className="clue-picture">
-            <Image src={photo.src} alt={photo.alt} fill sizes="100vw" preload={photoIndex === 0} />
-          </div>
+          <SceneViewer key={photo.src} photo={photo} />
           <div className="clue-copy">
-            <p className="eyebrow">
-              <Crosshair size={16} />
-              {heading}
-            </p>
-            <h1 id="clue-title">Where on campus?</h1>
-            <p className="clue-instruction">Pin the landmark you see in the photo.</p>
+            <h1 id="clue-title" className="sr-only">{heading} · Where on campus?</h1>
+            {hidden && !result && <p className="target-prompt">{target}</p>}
             {photos.length > 1 && (
               <button
                 type="button"
@@ -192,18 +197,23 @@ export default function RoundBoard({
           </div>
         </section>
         <section
-          className={`map-panel${expanded ? " map-panel-expanded" : ""}`}
+          className={`map-panel${expanded ? " map-panel-expanded" : ""}${hidden && !result ? " folded" : ""}`}
           aria-labelledby="map-title"
         >
           <div className="map-heading">
             <MapIcon size={19} />
-            <h2 id="map-title">Campus map</h2>
+            <h2 id="map-title">
+              <button disabled={!!result} aria-expanded={!hidden || !!result} onClick={() => setHidden(!hidden)}>
+                {hidden && !result ? "Open map" : "Campus map"}
+                {!result && <ChevronDown size={16} />}
+              </button>
+            </h2>
             <button
               className="map-resize"
               type="button"
               aria-label={expanded ? "Shrink map" : "Expand map"}
               aria-expanded={expanded}
-              onClick={() => setExpanded(!expanded)}
+              onClick={() => { setHidden(false); setExpanded(!expanded); }}
             >
               {expanded ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
             </button>
@@ -248,7 +258,7 @@ export default function RoundBoard({
             )}
             {result && (
               <span className="actual-marker" style={atPoint(result.actual)}>
-                <Flag size={24} fill="currentColor" aria-label="Landmark" />
+                <Flag size={24} fill="currentColor" aria-label="Target" />
               </span>
             )}
             {!result && (
@@ -275,7 +285,7 @@ export default function RoundBoard({
               <>
                 <div className="result-heading">
                   <div>
-                    <p className="mode-status">Landmark revealed</p>
+                    <p className="mode-status">Location revealed</p>
                     <h3 ref={resultHeading} tabIndex={-1}>
                       {result.name}
                     </h3>
@@ -286,6 +296,7 @@ export default function RoundBoard({
                   <b>{result.distance.toLocaleString("en-US")} m</b> away <span>·</span>{" "}
                   <b>{result.points.toLocaleString("en-US")}</b> / 5,000 pts
                 </p>
+                <progress aria-label="Round points" value={result.points} max={5000} />
                 <div className="map-legend">
                   <span>
                     <MapPin size={13} />
@@ -293,7 +304,7 @@ export default function RoundBoard({
                   </span>
                   <span>
                     <Flag size={13} />
-                    Landmark
+                    Target
                   </span>
                 </div>
                 <button
@@ -308,7 +319,7 @@ export default function RoundBoard({
               </>
             ) : (
               <>
-                <p id="map-help">Tap the map or use the arrow keys to place and adjust your pin.</p>
+                <p id="map-help">{target} · Tap or use arrow keys</p>
                 <span className="sr-only" aria-live="polite">
                   {guess
                     ? `Pin at ${Math.round(guess.x)} percent from the west and ${Math.round(guess.y)} percent from the north.`

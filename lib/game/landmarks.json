@@ -85,5 +85,209 @@
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
       }
     ]
+  },
+  {
+    "id": "campus-06",
+    "name": "Humanities Gateway",
+    "latitude": 33.648047,
+    "longitude": -117.844094,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Humanities_Gateway.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-6.webp",
+        "alt": "The view from the humanities stretch of Ring Mall, near the building named for an entrance.",
+        "author": "SinisterLizard",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-07",
+    "name": "Brandywine",
+    "latitude": 33.645225,
+    "longitude": -117.839814,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Brandywine_Front_Shot.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-7.webp",
+        "alt": "A dining hall under two residence towers in the Tolkien-themed housing community.",
+        "author": "Alexliwiththe3",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-08",
+    "name": "Engineering Hall",
+    "latitude": 33.643953,
+    "longitude": -117.841147,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:UCI_Engineering_Hall.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-8.webp",
+        "alt": "A view toward the engineering classrooms south of the tower, east of the computing school.",
+        "author": "Alexliwiththe3",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-09",
+    "name": "Aldrich Park",
+    "latitude": 33.645813,
+    "longitude": -117.842488,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Aldrich_Park%2C_UCI.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-9.webp",
+        "alt": "A green clearing inside the circular path at the heart of campus.",
+        "author": "Florian Boyd",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-10",
+    "name": "Science Plaza",
+    "latitude": 33.643647,
+    "longitude": -117.844275,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:SciencePlaza.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-10.webp",
+        "alt": "A wide plaza between physical science buildings, with the chemistry tower on the left.",
+        "author": "David Eppstein",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-11",
+    "name": "Berkeley Place",
+    "latitude": 33.647135,
+    "longitude": -117.836093,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:UC_Irvine_Berkeley_Place_plaza.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-11.webp",
+        "alt": "A courtyard by the law school near the eastern edge of campus.",
+        "author": "Mathieu Marquer",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-12",
+    "name": "Aldrich Hall",
+    "latitude": 33.648575,
+    "longitude": -117.840714,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Aldrich_Hall.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-12.webp",
+        "alt": "The administration building near the main campus entrance, above the central park.",
+        "author": "SinisterLizard",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-13",
+    "name": "Anteater Learning Pavilion",
+    "latitude": 33.647236,
+    "longitude": -117.845069,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Anteater_Learning_Pavilion.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-13.webp",
+        "alt": "A classroom building along the western stretch of Ring Mall, just north of the science library.",
+        "author": "SinisterLizard",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-14",
+    "name": "Rowland Hall",
+    "latitude": 33.643933,
+    "longitude": -117.844033,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:Rowland_Hall_2025.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-14.webp",
+        "alt": "Looking north from the physical sciences section of Ring Mall toward the chemistry building.",
+        "author": "Alexliwiththe3",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-15",
+    "name": "Donald Bren Hall",
+    "latitude": 33.643792,
+    "longitude": -117.841861,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:UCI_Donald_Bren_Hall.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-15.webp",
+        "alt": "The home of the computing school, seen looking south from near the engineering buildings.",
+        "author": "David Eppstein",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-16",
+    "name": "Social Ecology Building",
+    "latitude": 33.646283,
+    "longitude": -117.839236,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:UCI_Social_Ecology_Building.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-16.webp",
+        "alt": "A view southeast toward the school that studies crime, psychology and urban planning, near Middle Earth.",
+        "author": "David Eppstein",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "cameraPosition": true
+      }
+    ]
+  },
+  {
+    "id": "campus-17",
+    "name": "Natural Sciences II",
+    "latitude": 33.644578,
+    "longitude": -117.844994,
+    "coordinateSource": "https://commons.wikimedia.org/wiki/File:UCI_Natural_Sciences_II.jpg",
+    "photos": [
+      {
+        "src": "/practice/scene-17.webp",
+        "alt": "A view from Ring Mall facing the biology labs between the science library and physical sciences.",
+        "author": "Alexliwiththe3",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "cameraPosition": true
+      }
+    ]
   }
 ]
