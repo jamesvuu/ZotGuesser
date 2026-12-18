@@ -4,8 +4,8 @@ import test from "node:test";
 import landmarks from "../lib/game/landmarks.json" with { type: "json" };
 import { pointOnMap } from "../app/practice/geography.ts";
 
-test("Classic has five distinct, mapped landmarks with credited local photography", () => {
-  assert.ok(landmarks.length >= 5);
+test("Classic has at least 17 distinct, mapped landmarks with credited local photography", () => {
+  assert.ok(landmarks.length >= 17);
   assert.equal(new Set(landmarks.map(item => item.id)).size, landmarks.length);
   assert.equal(new Set(landmarks.map(item => item.name)).size, landmarks.length);
   for (const place of landmarks) {

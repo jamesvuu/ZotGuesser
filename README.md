@@ -42,8 +42,8 @@ As a UCI student, I wanted to create a fun way for Anteaters to explore campus, 
 ### Campus Exploration
 
 - Real campus photography, with interactive 360° panoramas planned.
-- Five mapped landmarks across central UCI, each with credited photography.
-- An expandable campus map with pointer and keyboard pin placement.
+- 17 mapped locations with credited, locally hosted photos. Scenes 6–17 use camera coordinates from Wikimedia Commons. The original five use landmark coordinates.
+- A draggable photo viewer with zoom and full-frame controls, plus a collapsible campus map with pointer and keyboard pin placement.
 
 ### Classic Mode
 

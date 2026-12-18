@@ -45,3 +45,75 @@ Classic photograph, scene 5
 Converted to sRGB and resized for WebP. Metadata removed. This copy is available under CC BY-SA 4.0.
 https://commons.wikimedia.org/wiki/File:UCI_Student_Center.jpg
 https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 6
+“Humanities Gateway.jpg” by SinisterLizard, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Humanities_Gateway.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 7
+“Brandywine Front Shot.jpg” by Alexliwiththe3, via Wikimedia Commons.
+CC BY 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Brandywine_Front_Shot.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+Classic photograph, scene 8
+“UCI Engineering Hall.jpg” by Alexliwiththe3, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:UCI_Engineering_Hall.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 9
+“Aldrich Park, UCI.jpg” by Florian Boyd, via Wikimedia Commons.
+CC BY-SA 2.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Aldrich_Park%2C_UCI.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Classic photograph, scene 10
+“SciencePlaza.jpg” by David Eppstein, via Wikimedia Commons.
+CC BY-SA 3.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:SciencePlaza.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Classic photograph, scene 11
+“UC Irvine Berkeley Place plaza.jpg” by Mathieu Marquer, via Wikimedia Commons.
+CC BY-SA 2.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:UC_Irvine_Berkeley_Place_plaza.jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+
+Classic photograph, scene 12
+“Aldrich Hall.jpg” by SinisterLizard, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Aldrich_Hall.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 13
+“Anteater Learning Pavilion.jpg” by SinisterLizard, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Anteater_Learning_Pavilion.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 14
+“Rowland Hall 2025.jpg” by Alexliwiththe3, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:Rowland_Hall_2025.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Classic photograph, scene 15
+“UCI Donald Bren Hall.jpg” by David Eppstein, via Wikimedia Commons.
+CC BY-SA 3.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:UCI_Donald_Bren_Hall.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Classic photograph, scene 16
+“UCI Social Ecology Building.jpg” by David Eppstein, via Wikimedia Commons.
+CC BY-SA 3.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:UCI_Social_Ecology_Building.jpg
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Classic photograph, scene 17
+“UCI Natural Sciences II.jpg” by Alexliwiththe3, via Wikimedia Commons.
+CC BY-SA 4.0. Camera coordinates from the file page. Resized and converted to WebP. Metadata removed.
+https://commons.wikimedia.org/wiki/File:UCI_Natural_Sciences_II.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
