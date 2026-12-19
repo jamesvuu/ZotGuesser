@@ -4,11 +4,10 @@ import {
   ArrowRight,
   BookOpen,
   Camera,
-  ChevronRight,
+  Zap,
   Crosshair,
   Flag,
   Gamepad2,
-  Grid2X2,
   UsersRound,
   LockKeyhole,
   MapPin,
@@ -27,19 +26,19 @@ const modes = [
     id: "classic",
     title: "Classic",
     status: "Play solo",
-    description: "Five rounds. 17 locations. Chase a perfect 25,000 points.",
-  },
-  {
-    id: "daily",
-    title: "Daily Challenge",
-    status: "Coming soon",
-    description: "The same campus challenge for every Anteater, every day.",
+    description: "Five pins. Aim for 25,000 points.",
   },
   {
     id: "multiplayer",
     title: "Private party",
-    status: "Play with friends",
-    description: "Create a party or join with a six-digit code. Same five landmarks for everyone.",
+    status: "2–8 players",
+    description: "Challenge friends to five rounds.",
+  },
+  {
+    id: "daily",
+    title: "Daily",
+    status: "Coming soon",
+    description: "One new challenge a day for all Anteaters.",
   },
 ] as const;
 
@@ -100,21 +99,33 @@ export default function Home() {
               sizes="100vw"
               preload
             />
+            <svg className="tower-route" aria-hidden="true" viewBox="0 0 800 300">
+              <path d="M340 95C204 133 313 234 400 166S578 115 611 149S564 208 570 152S695 39 823 67"
+                stroke="white" opacity=".88" fill="none" strokeWidth="3" strokeDasharray="8 9" strokeLinecap="round" />
+              <g className="tower-pin">
+                <path fill="currentColor" stroke="#081628" strokeWidth="5" d="M340 95C332 85 300 55 300 30a40 40 0 0 1 80 0c0 25-32 55-40 65Z" />
+                <text x="340" y="51" textAnchor="middle">?</text>
+              </g>
+            </svg>
           </div>
           <div className="hero-shade" />
           <div className="wrap hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">
                 <Crosshair size={17} />
-                THE UCI CAMPUS CHALLENGE
+                UC IRVINE &nbsp; / &nbsp; CAMPUS CHALLENGE
               </p>
               <h1 id="hero-title">
-                Know your
+                Lost on
                 <br />
-                <em>campus?</em>
+                <em>Ring Road?
+                  <svg aria-hidden="true" viewBox="0 0 500 24" preserveAspectRatio="none">
+                    <path fill="currentColor" d="M1 17Q170 -2 497 4L478 8 494 9Q238 8 26 23L38 19Z" />
+                  </svg>
+                </em>
               </h1>
               <p className="hero-description">
-                Explore 17 UC Irvine locations. Drop five pins. How close can you get?
+                From Aldrich Park to Middle Earth, how well do you know UCI? Drop a pin to find out.
               </p>
               <div className="hero-actions">
                 <form action={playClassic}>
@@ -125,17 +136,10 @@ export default function Home() {
                   </SubmitButton>
                 </form>
                 <Link className="quiet-link" href="/practice">
-                  Try the warm-up
-                  <ChevronRight size={16} />
+                  <Zap size={17} /> Warm-up
                 </Link>
               </div>
             </div>
-          </div>
-          <div className="photo-focus" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
           </div>
           <div className="photo-caption">
             <Camera size={15} />
@@ -145,9 +149,10 @@ export default function Home() {
         <section className="modes-section" id="modes" aria-labelledby="modes-title">
           <div className="wrap">
             <div className="section-heading">
-              <Grid2X2 aria-hidden="true" />
-              <h2 id="modes-title">Game modes</h2>
+              <span className="stripes" aria-hidden="true" />
+              <h2 id="modes-title">Pick a mode</h2>
               <span className="heading-line" />
+              <span className="location-count"><MapPin size={14} />17 locations</span>
             </div>
             <div className="modes-grid">
               {modes.map(({ id, title, status, description }) => {
