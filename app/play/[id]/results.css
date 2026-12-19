@@ -6,8 +6,8 @@
   margin: 0 0 15px;
 }
 .game-summary h1 {
-  font: italic 800 clamp(48px, 8vw, 85px)/0.95 var(--display);
-  text-transform: uppercase;
+  font: 750 clamp(48px, 8vw, 85px)/0.95 var(--display);
+  text-transform: none;
 }
 .summary-total {
   margin-top: 16px;

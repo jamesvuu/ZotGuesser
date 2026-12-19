@@ -8,7 +8,7 @@ export default function Wordmark() {
         <Navigation2 size={20} strokeWidth={3} />
       </span>
       <span>
-        ZOT<span className="wordmark-gold">GUESSER</span>
+        Zot<span className="wordmark-gold">Guesser</span>
       </span>
     </Link>
   );

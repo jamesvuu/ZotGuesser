@@ -72,8 +72,8 @@
   color: var(--gold);
 }
 .map-heading h2 {
-  font: italic 800 22px/1 var(--display);
-  text-transform: uppercase;
+  font: 750 22px/1 var(--display);
+  text-transform: none;
 }
 .map-resize {
   display: grid;
@@ -216,9 +216,9 @@
 }
 .result-heading h3 {
   margin-top: 4px;
-  font: italic 800 30px/1 var(--display);
+  font: 750 30px/1 var(--display);
   color: var(--white);
-  text-transform: uppercase;
+  text-transform: none;
 }
 .result-heading h3:focus {
   outline: none;
@@ -313,8 +313,8 @@
   gap: 7px;
   align-items: center;
   color: var(--gold);
-  font: italic 800 23px/1.3 var(--display);
-  text-transform: uppercase;
+  font: 750 23px/1.3 var(--display);
+  text-transform: none;
   border-left: 1px solid #ffffff38;
   padding-left: 16px;
 }
