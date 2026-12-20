@@ -1,12 +1,12 @@
 .game-summary {
-  width: min(calc(100% - 2 * var(--gutter)), 700px);
-  margin: clamp(30px, 7vh, 72px) auto;
+  width: min(calc(100% - 2 * var(--gutter)), 940px);
+  margin: clamp(22px, 4vh, 48px) auto;
 }
 .game-summary .eyebrow {
   margin: 0 0 15px;
 }
 .game-summary h1 {
-  font: 750 clamp(48px, 8vw, 85px)/0.95 var(--display);
+  font: 750 clamp(38px, 6vw, 64px)/0.95 var(--display);
   text-transform: none;
 }
 .summary-total {
@@ -17,23 +17,88 @@
   color: var(--gold);
   font: 700 36px var(--display);
 }
-.game-summary table {
-  width: 100%;
-  margin: 25px 0;
-  border-collapse: collapse;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
+.replay {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  margin: 24px 0;
 }
-.game-summary th,
-.game-summary td {
-  text-align: right;
-  padding: 12px 6px;
-  border-bottom: 1px solid var(--line);
+.replay .map-canvas { border-radius: 14px 14px 0 0; }
+.replay .map-attribution { border-radius: 0 0 14px 14px; }
+.replay .map-canvas svg { position: absolute; inset: 0; width: 100%; }
+.replay circle { stroke: #122234; stroke-width: 4; }
+.replay text { fill: #122234; font: 850 26px var(--body); }
+.replay-key, .replay-key span, .replay-heading, .replay-actions, .replay-rounds em {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-.game-summary th:first-child {
-  text-align: left;
-}
-.game-summary thead th {
-  color: var(--muted);
+.replay-key {
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
   font-size: 12px;
+  color: var(--muted);
+}
+.replay-key span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #318cff;
+}
+.replay-key span + span::before { background: var(--gold); }
+.replay-heading { justify-content: space-between; margin-bottom: 6px; }
+.replay-heading h2 { font: 700 24px var(--display); }
+.replay-heading button {
+  background: transparent;
+  border: none;
+  padding: 12px 4px;
+  color: var(--gold);
+  font-size: 13px;
+}
+.replay-heading button:disabled { color: var(--muted); }
+.replay-rounds > button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+}
+.replay-rounds > button:hover { background: var(--panel); }
+.replay-rounds > button[aria-pressed=true] { background: #ffda4717; }
+.replay-rounds b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  width: 25px;
+  height: 25px;
+}
+.replay-rounds small { display: block; margin-top: 5px; color: var(--muted); }
+.replay-rounds em { display: inline-flex; margin-left: 6px; color: var(--gold); font-style: normal; }
+.replay-rounds i { position: absolute; bottom: -2px; height: 2px; background: var(--gold); }
+.replay-actions { justify-content: flex-end; gap: 14px; flex-wrap: wrap; }
+.replay-actions > button { background: var(--line); }
+.manual-copy { display: block; margin-top: 20px; }
+.manual-copy textarea { display: block; width: 100%; margin-top: 8px; font: inherit; }
+@media (max-width: 760px) {
+  .replay { grid-template-columns: 1fr; }
+  .replay .map-canvas, .replay .map-attribution { max-width: 440px; margin: auto; }
+  .replay-actions .action { padding: 0 12px; font-size: 13px; }
+  .replay-rounds > button { gap: 8px; font-size: 13px; padding: 10px 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .replay line { animation: trace-pin 0.55s ease-out; }
+  @keyframes trace-pin { from { stroke-dashoffset: 60; } }
 }
